@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mixtus-website-template
+  namespace: public
+  labels:
+    app.kubernetes.io/part-of: mixtus-websites
+    app.kubernetes.io/name: mixtus-website-template
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: template.spartan-home-ops.uk
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mixtus-website-template
+                port:
+                  number: 80
+

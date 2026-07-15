@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+*.zip
+*.psd
+*.ai
+*.sketch
+*.fig
+README.md
+AGENTS.md
+SPARTAN-WEBSITE-PROJECT-TEMPLATE.txt
+

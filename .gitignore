@@ -1,0 +1,21 @@
+# Dependencies and local tooling
+node_modules/
+.DS_Store
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Large/source assets kept outside the deployable site
+*.zip
+*.psd
+*.ai
+*.sketch
+*.fig
+
+# Local exports and scratch files
+ChatGPT Image*.png
+*.tmp
+*.log
+

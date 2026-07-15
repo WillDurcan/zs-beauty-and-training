@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mixtus-website-template
+  namespace: public
+  labels:
+    app.kubernetes.io/part-of: mixtus-websites
+    app.kubernetes.io/name: mixtus-website-template
+spec:
+  type: ClusterIP
+  selector:
+    app: mixtus-website-template
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+

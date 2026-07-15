@@ -1,0 +1,15 @@
+{
+  "mode": "template",
+  "siteName": "Mixtus Website Template",
+  "siteUrl": "https://template.spartan-home-ops.uk",
+  "homeTitle": "Mixtus Website Template",
+  "stylesheetHref": "/assets/css/styles.css?v=template-ios-fit-20260710",
+  "socialPreview": {
+    "path": "/assets/images/social-preview.png",
+    "alt": "Mixtus Website Template preview card.",
+    "type": "image/png",
+    "width": 1200,
+    "height": 630,
+    "reviewedSha256": "88e840c29207222f36eabef492df20c7d2b8d742d4a94c9986f4f20187177565"
+  }
+}

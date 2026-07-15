@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://template.spartan-home-ops.uk/sitemap.xml
+

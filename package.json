@@ -1,0 +1,17 @@
+{
+  "name": "mixtus-website-template",
+  "version": "1.0.0",
+  "description": "Reusable Spartan-ready website template for Mixtus customer sites.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "docker compose up --build --force-recreate",
+    "dev:static": "python3 -m http.server 8080 --directory site",
+    "generate:assets": "node scripts/generate-template-assets.mjs",
+    "render:dashboard": "node scripts/render-customer-dashboard.mjs",
+    "check": "node scripts/check-site.mjs && docker compose config --quiet"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

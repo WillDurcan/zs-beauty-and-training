@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mixtus Website Template</title>
+  <meta name="description" content="A Spartan-ready static website template for Mixtus customer sites.">
+  <meta name="theme-color" content="#226c5f">
+  <meta property="og:site_name" content="Mixtus Website Template">
+  <meta property="og:title" content="Mixtus Website Template">
+  <meta property="og:description" content="A Spartan-ready static website template for Mixtus customer sites.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://template.spartan-home-ops.uk/">
+  <meta property="og:image" content="https://template.spartan-home-ops.uk/assets/images/social-preview.png">
+  <meta property="og:image:secure_url" content="https://template.spartan-home-ops.uk/assets/images/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mixtus Website Template preview card.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mixtus Website Template">
+  <meta name="twitter:description" content="A Spartan-ready static website template for Mixtus customer sites.">
+  <meta name="twitter:image" content="https://template.spartan-home-ops.uk/assets/images/social-preview.png">
+  <meta name="twitter:image:alt" content="Mixtus Website Template preview card.">
+  <link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=template-ios-fit-20260710">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar" aria-label="Site header">
+      <a class="brand" href="/" aria-label="Mixtus Website Template home">
+        <span class="brand-mark" aria-hidden="true">MW</span>
+        <span>Mixtus Website Template</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#standard">Standard</a>
+        <a href="#deploy">Deploy</a>
+        <a href="/healthz">Health</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-inner">
+          <div>
+            <p class="eyebrow">Spartan-ready baseline</p>
+            <h1 id="page-title">A clean starting point for customer websites.</h1>
+            <p class="lead">Build the customer site, keep it containerized, promote immutable image tags through GitOps, and let Flux roll it on Spartan.</p>
+            <div class="actions">
+              <a class="button primary" href="#standard">View standard</a>
+              <a class="button" href="#deploy">Deployment contract</a>
+            </div>
+          </div>
+
+          <aside class="status-panel" id="standard" aria-labelledby="standard-title">
+            <p class="eyebrow">Required baseline</p>
+            <h2 id="standard-title">No one-replica web frontends.</h2>
+            <ul class="checks">
+              <li>Three replicas minimum for public websites and previews.</li>
+              <li>Topology spread by Kubernetes hostname.</li>
+              <li>Multi-arch GHCR image tagged with the commit SHA.</li>
+              <li>Cluster changes flow through Spartan GitOps and Flux.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="route-strip" aria-labelledby="route-title">
+        <div class="route-inner">
+          <div class="route-copy">
+            <p class="eyebrow">Next step</p>
+            <h2 id="route-title">Pick your route:</h2>
+          </div>
+
+          <div class="route-options" aria-label="Customer route options">
+            <a class="route-option" href="#standard">
+              <strong>Build the site</strong>
+              <span>Replace the sample content, assets, metadata, and checks with the customer brief.</span>
+              <small>Start in `site/`</small>
+            </a>
+            <a class="route-option" href="#deploy">
+              <strong>Ship to Spartan</strong>
+              <span>Keep deployment changes scoped to this app and promote immutable image tags through GitOps.</span>
+              <small>Use `k8s/` as the contract</small>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="band" id="deploy">
+      <div class="band-inner">
+        <span><strong>Container:</strong> port 8080, `/healthz` returns `ok`</span>
+        <span><strong>GitOps:</strong> `clusters/spartan/apps/customers/&lt;site-slug&gt;`</span>
+        <span><strong>Image:</strong> `ghcr.io/willdurcan/&lt;image-name&gt;:sha-&lt;commit&gt;`</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

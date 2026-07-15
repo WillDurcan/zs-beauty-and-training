@@ -1,0 +1,200 @@
+# Spartan Website Project Template
+
+This is the short operating contract for Mixtus customer websites on Spartan.
+Keep it in every new website repo, or copy the relevant pieces into `AGENTS.md`
+and `README.md`.
+
+## Standard Architecture
+
+Source repo:
+
+- Owns website source, assets, Dockerfile, checks, CI workflow, and app-level
+  `k8s/` reference manifests.
+- Owns the customer favicon set, installable icons, social preview image, and
+  metadata checks.
+- Keeps the iOS-safe viewport baseline: `viewport-fit=cover`, no horizontal
+  document overflow, safe-area gutters, constrained form/control widths, and a
+  bumped stylesheet query string when layout CSS changes.
+- Builds and pushes `ghcr.io/willdurcan/<image-name>:latest`.
+- Builds and pushes `ghcr.io/willdurcan/<image-name>:sha-<commit>`.
+- Uses `SPARTAN_GITOPS_TOKEN` to update one deployment image tag in the grouped
+  Spartan GitOps app path.
+
+Spartan GitOps repo:
+
+- Lives at `/home/will/spartan-gitops`.
+- Owns live manifests under the correct grouped customer status path in
+  `clusters/spartan/apps/customers/`.
+- Owns customer Grafana dashboards under
+  `clusters/spartan/platform/observability/dashboards/`.
+- Owns public endpoint probe targets, command-center customer tables, customer
+  status documentation, and private links documentation.
+- Is reconciled by Flux.
+- Is the source of truth for live Kubernetes state.
+
+Runtime path:
+
+```text
+Cloudflare -> Traefik Ingress -> ClusterIP Service -> Pods in namespace public
+```
+
+Optional public DR path:
+
+```text
+Cloudflare Load Balancer -> primary tunnel or DR tunnel -> Traefik -> Service -> Pods
+```
+
+Do not use NodePort for customer websites.
+Do not write code or change deployment wiring in another repository unless Will
+has explicitly confirmed that extra repository is in scope.
+Do not restart, scale, reroute, or mutate unrelated Spartan services during a
+website change.
+
+## Hard Replica Rule
+
+No public website frontend should ever run as one replica on Spartan.
+
+Required for website frontends and previews:
+
+- `spec.replicas: 3`
+- hostname topology spread
+- multi-arch image for `linux/amd64,linux/arm64`
+- readiness and liveness probes
+- `GET /healthz`
+
+Only non-web/stateful components, such as a PVC-backed API, may remain at one
+replica, and the reason must be documented.
+
+## Source Repo Checklist
+
+- `AGENTS.md`
+- `README.md`
+- `Dockerfile`
+- `compose.yaml`
+- `package.json`
+- `scripts/check-site.mjs`
+- `site.config.json`
+- `site/index.html`
+- `site/404.html`
+- `site/assets/images/social-preview.png`
+- `site/assets/icons/favicon.ico`
+- `site/assets/icons/favicon-16x16.png`
+- `site/assets/icons/favicon-32x32.png`
+- `site/assets/icons/apple-touch-icon.png`
+- `site/assets/icons/android-chrome-192x192.png`
+- `site/assets/icons/android-chrome-512x512.png`
+- `site/nginx.conf`
+- `.github/workflows/site-ci-cd.yml`
+- `CUSTOMER-GRAFANA-DASHBOARD-RUNBOOK.md`
+- `CUSTOMER-DR-FAILOVER-RUNBOOK.md`
+- `k8s/deployment.yaml`
+- `k8s/service.yaml`
+- `k8s/ingress.yaml`
+- `k8s/networkpolicy.yaml`
+- `k8s/kustomization.yaml`
+- `TEMPORARY-DOMAIN-RUNBOOK.md`
+
+## New Site Setup
+
+1. Change `site.config.json` to `mode: customer` and set the exact customer
+   `siteName`, production `siteUrl`, brand-first `homeTitle`, stylesheet URL,
+   and social preview details. Treat it as the canonical identity contract.
+2. Replace template names, hosts, image names, and metadata.
+3. Build the site in `site/`, keeping the template's iOS-safe viewport and
+   overflow guards in every public HTML page and CSS entrypoint.
+4. Replace the template social preview image and favicon/app icon set during the
+   first design pass; do not wait for the customer to notice a generic card.
+5. Visually inspect the 1200x630 social preview at full and small shared-card
+   size for crop, safe margins, contrast, spelling, logo quality, customer-name
+   clarity, and text overlap. Then record the exact image SHA-256 as
+   `socialPreview.reviewedSha256` in `site.config.json`. Repeat after every image
+   edit.
+6. Keep Open Graph, Twitter card, favicon, and `site.webmanifest` metadata in
+   sync with the customer production URL and assets.
+   - Every public/shareable HTML page must include the complete Open Graph and
+     Twitter card block, including absolute `og:image`/`twitter:image`, image
+     type, 1200x630 dimensions, alt text, and `summary_large_image`.
+   - When adapting a Stitch export or any site not created directly from this
+     template, audit each page head manually; favicon and manifest icons alone
+     will not produce the large shared-link image.
+   - `npm run check` scans every HTML file automatically and must reject template
+     identity/artwork, metadata drift, wrong image dimensions, duplicate social
+     URLs, and any preview image changed since visual review. Do not weaken the
+     guard for a customer site.
+7. Ask Will whether the site is a live paid customer website or a
+   temporary/non-live preview. Use the answer to choose:
+   - `live customer sites` + `Live Customer Websites`
+   - `none live and temps` + `Temporary / Non-live Customers`
+8. If the final production domain is not ready, follow
+   `TEMPORARY-DOMAIN-RUNBOOK.md` and use a preview host such as
+   `<customer>-preview.mixtusitsolutions.co.uk`.
+9. Run `npm run check`.
+10. Run `docker compose build`.
+11. Run `kubectl kustomize k8s`.
+12. Add a GitOps folder under:
+
+```text
+/home/will/spartan-gitops/clusters/spartan/apps/customers/live customer sites/<site-slug>/
+/home/will/spartan-gitops/clusters/spartan/apps/customers/none live and temps/<site-slug>/
+```
+
+13. Add that folder to:
+
+```text
+/home/will/spartan-gitops/clusters/spartan/apps/kustomization.yaml
+```
+
+14. Generate and wire the customer Grafana dashboard, public probes, private
+    links, customer status entry, and command-center customer table row with
+    `CUSTOMER-GRAFANA-DASHBOARD-RUNBOOK.md`.
+15. Set source repo secrets and variables:
+
+```bash
+gh auth token | gh secret set SPARTAN_GITOPS_TOKEN --repo WillDurcan/<source-repo>
+gh variable set ENABLE_SPARTAN_PROMOTION --body true --repo WillDurcan/<source-repo>
+gh variable set SPARTAN_SITE_SLUG --body <site-slug> --repo WillDurcan/<source-repo>
+gh variable set SPARTAN_CUSTOMER_GROUP --body "<live customer sites|none live and temps>" --repo WillDurcan/<source-repo>
+gh variable set IMAGE_NAME --body <image-name> --repo WillDurcan/<source-repo>
+```
+
+16. Push `main`.
+17. Watch the workflow, Flux, rollout, `/healthz`, and the customer dashboard.
+18. If the customer needs public DR failover, follow
+    `CUSTOMER-DR-FAILOVER-RUNBOOK.md` after the primary route and dashboard are
+    healthy.
+
+## Pitfalls To Avoid
+
+- Missing `SPARTAN_GITOPS_TOKEN`.
+- Forgetting `ENABLE_SPARTAN_PROMOTION=true` after the GitOps folder exists.
+- Forgetting to ask whether the site is live or temporary before choosing the
+  GitOps group and Grafana command-center table.
+- Pointing `SPARTAN_CUSTOMER_GROUP` or `SPARTAN_GITOPS_APP_PATH` at the wrong grouped GitOps folder.
+- Leaving the template favicon or social preview in a finished customer site.
+- Leaving `site.config.json` in template mode, copying the wrong customer name
+  into `og:site_name`, or updating a preview hash without visually reviewing the
+  exact image.
+- Forgetting to add the customer Grafana dashboard, public probe targets,
+  private dashboard link, customer status entry, or command-center customer
+  table row.
+- Assuming healthy DR pods or probes can move public traffic without a
+  Cloudflare Load Balancer.
+- Leaving any public website or preview at `replicas: 1`.
+- Touching another repo or shared Spartan service without Will confirming it is
+  in scope.
+- Changing repo access, GitHub secrets, shared credentials, ingress, TLS, or
+  access-control wiring outside the target app without explicit approval.
+- Relying on mutable `latest` for production rollout.
+- Calling `kubectl` from GitHub-hosted Actions for routine deploys.
+- Editing shared Spartan platform manifests as part of a site content deploy.
+- Building only one CPU architecture.
+- Forgetting `ghcr-pull-secret` for private images.
+- Leaving raw ZIP/source assets in Git.
+- Broad image replacement across the GitOps repo.
+
+## Known Examples
+
+- `/home/will/Almlec`
+- `/home/will/Fjord`
+- `/home/will/Mixtus-IT-Soltions`
+- `/home/will/spartan-gitops/clusters/spartan/apps/customers/live customer sites/ava-site`
