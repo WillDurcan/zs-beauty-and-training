@@ -1,5 +1,26 @@
 # Mixtus Website Template Agent Guide
 
+## Current Customer Implementation
+
+This repository now contains the ZS Beauty & Training customer website, based on
+the supplied Google Stitch desktop and mobile design export.
+
+- Canonical public identity: `ZS Beauty & Training`
+- Intended production URL: `https://zsbeautyandtraining.co.uk`
+- Current experience: a single responsive homepage with anchored Treatments,
+  Training, About, Contact and Cancellation Policy sections
+- Booking and enquiries: telephone link to `+44 7377 537027` plus the published
+  ZS social profiles; there is no form submission endpoint or visitor-data
+  collection in this release
+- Location: readable `Oldham, UK` text and a direct Google Maps search link; no
+  unverified map embed or API key
+- Share identity: customer-specific 1200x630 artwork and ZS-derived favicon set
+- Customer group, GitOps app path and observability placement remain undecided;
+  ask whether the site is live/paid or temporary/non-live before changing them
+
+If the booking route, contact data flow, public URL, customer assets or page
+structure changes, keep this section and `README.md` aligned.
+
 This repository is the reusable starting point for Mixtus customer websites that
 will be deployed to the Spartan Ops cluster.
 

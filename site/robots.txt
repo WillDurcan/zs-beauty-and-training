@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://template.spartan-home-ops.uk/sitemap.xml
-
+Sitemap: https://zsbeautyandtraining.co.uk/sitemap.xml

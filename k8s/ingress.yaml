@@ -1,24 +1,23 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: mixtus-website-template
+  name: zs-beauty-and-training
   namespace: public
   labels:
     app.kubernetes.io/part-of: mixtus-websites
-    app.kubernetes.io/name: mixtus-website-template
+    app.kubernetes.io/name: zs-beauty-and-training
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
 spec:
   ingressClassName: traefik
   rules:
-    - host: template.spartan-home-ops.uk
+    - host: zsbeautyandtraining.co.uk
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: mixtus-website-template
+                name: zs-beauty-and-training
                 port:
                   number: 80
-

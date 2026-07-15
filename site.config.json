@@ -1,15 +1,15 @@
 {
-  "mode": "template",
-  "siteName": "Mixtus Website Template",
-  "siteUrl": "https://template.spartan-home-ops.uk",
-  "homeTitle": "Mixtus Website Template",
-  "stylesheetHref": "/assets/css/styles.css?v=template-ios-fit-20260710",
+  "mode": "customer",
+  "siteName": "ZS Beauty & Training",
+  "siteUrl": "https://zsbeautyandtraining.co.uk",
+  "homeTitle": "ZS Beauty & Training - Beauty Treatments & Professional Training in Oldham",
+  "stylesheetHref": "/assets/css/styles.css?v=zs-launch-20260715",
   "socialPreview": {
     "path": "/assets/images/social-preview.png",
-    "alt": "Mixtus Website Template preview card.",
+    "alt": "ZS Beauty & Training beauty treatments and professional training in Oldham.",
     "type": "image/png",
     "width": 1200,
     "height": 630,
-    "reviewedSha256": "88e840c29207222f36eabef492df20c7d2b8d742d4a94c9986f4f20187177565"
+    "reviewedSha256": "02bdf6f40305f7eaaee13b0bcd91654cd69aa0edff6727121d17d33322d35306"
   }
 }

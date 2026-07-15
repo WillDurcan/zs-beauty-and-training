@@ -1,10 +1,10 @@
 {
-  "name": "Mixtus Website Template",
-  "short_name": "Mixtus Template",
+  "name": "ZS Beauty & Training",
+  "short_name": "ZS Beauty",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f4ee",
-  "theme_color": "#226c5f",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
   "icons": [
     { "src": "/assets/icons/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/assets/icons/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
