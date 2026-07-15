@@ -1,15 +1,15 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: mixtus-website-template-allow-traefik
+  name: zs-beauty-and-training-allow-traefik
   namespace: public
   labels:
     app.kubernetes.io/part-of: mixtus-websites
-    app.kubernetes.io/name: mixtus-website-template
+    app.kubernetes.io/name: zs-beauty-and-training
 spec:
   podSelector:
     matchLabels:
-      app: mixtus-website-template
+      app: zs-beauty-and-training
   policyTypes:
     - Ingress
   ingress:
@@ -23,4 +23,3 @@ spec:
       ports:
         - protocol: TCP
           port: 8080
-

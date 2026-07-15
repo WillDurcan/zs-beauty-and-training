@@ -1,8 +1,7 @@
 services:
-  mixtus-website-template:
+  zs-beauty-and-training:
     build:
       context: .
     ports:
       - "4080:8080"
     restart: unless-stopped
-

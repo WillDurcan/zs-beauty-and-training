@@ -1,17 +1,16 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: mixtus-website-template
+  name: zs-beauty-and-training
   namespace: public
   labels:
     app.kubernetes.io/part-of: mixtus-websites
-    app.kubernetes.io/name: mixtus-website-template
+    app.kubernetes.io/name: zs-beauty-and-training
 spec:
   type: ClusterIP
   selector:
-    app: mixtus-website-template
+    app: zs-beauty-and-training
   ports:
     - name: http
       port: 80
       targetPort: 8080
-

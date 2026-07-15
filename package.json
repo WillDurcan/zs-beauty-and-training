@@ -1,7 +1,7 @@
 {
-  "name": "mixtus-website-template",
+  "name": "zs-beauty-and-training",
   "version": "1.0.0",
-  "description": "Reusable Spartan-ready website template for Mixtus customer sites.",
+  "description": "ZS Beauty & Training customer website for beauty treatments and professional training in Oldham.",
   "private": true,
   "type": "module",
   "scripts": {
